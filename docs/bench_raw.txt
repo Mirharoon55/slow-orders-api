@@ -1,0 +1,8 @@
+| before | no | 81.0 | 128,782 | 1,031.2 ms | 1,068.0 ms |
+| after | no | 1.0 | 8,438 | 299.3 ms | 312.9 ms |
+| before | yes | 81.0 | 183 | 14.2 ms | 15.1 ms |
+| after | yes | 1.0 | 183 | 0.7 ms | 1.0 ms |
+| before | no | 81.0 | 128,782 | 1,032.0 ms | 1,075.7 ms |
+| after | no | 1.0 | 8,438 | 306.6 ms | 320.1 ms |
+| before | yes | 81.0 | 183 | 14.2 ms | 15.5 ms |
+| after | yes | 1.0 | 183 | 0.7 ms | 0.9 ms |
