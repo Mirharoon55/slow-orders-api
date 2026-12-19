@@ -33,7 +33,7 @@ The indexes gave the bigger win here. The query rewrite matters more in producti
 The tests run against a real SQL Server database, not an in-memory one:
 
 - The new endpoint returns exactly the same JSON as the old one. This test caught a real difference in my first version: adding up the total in SQL changed `1122.00` to `1122.0000`.
-- The new endpoint uses 1 query for 1 order and 1 query for 20 orders. If someone brings the N+1 back, the build fails.
+- The new endpoint uses 1 query for 1 order and 1 query for 20 orders. If someone brings the N+1 back, this test fails.
 - Order, totals, unknown customers and the page size limit are covered too.
 
 Every response has an `X-Sql-Queries` header, so an N+1 is easy to spot.
@@ -57,4 +57,4 @@ curl -i http://localhost:5000/fast/customers/42/orders
 
 ## How it was measured
 
-.NET 10, EF Core 10, SQL Server 2019 LocalDB, Intel i7-10850H, 32 GB RAM. Requests ran one at a time, in process, after 5 warm-up requests, with the same customers for each row and the data already in memory. I ran the whole benchmark twice; the medians differed by less than 3%. The raw output is in [`docs/bench_raw.txt`](docs/bench_raw.txt). Your numbers will differ, but the number of queries and pages should not.
+.NET 10, EF Core 10, SQL Server 2019 LocalDB, Intel i7-10850H, 32 GB RAM. Requests ran one at a time, in process, after 5 warm-up requests with the same customers for each row. I ran the whole benchmark twice; the medians differed by less than 3%. The raw output is in [`docs/bench_raw.txt`](docs/bench_raw.txt). Your numbers will differ, but the number of queries and pages should not.
