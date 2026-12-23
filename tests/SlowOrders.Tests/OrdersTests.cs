@@ -89,6 +89,16 @@ public class OrdersTests(ShopFixture shop) : IClassFixture<ShopFixture>
     public async Task Take_is_limited(int take) =>
         Assert.Equal(HttpStatusCode.BadRequest, (await _client.GetAsync($"/fast/customers/1/orders?take={take}")).StatusCode);
 
+    [Fact]
+    public async Task Slow_summary_works_but_needs_a_query_per_order()
+    {
+        using var json = JsonDocument.Parse(await _client.GetStringAsync("/slow/customers/3/summary"));
+        Assert.True(json.RootElement.GetProperty("orders").GetInt32() >= 20);
+        Assert.True(json.RootElement.GetProperty("spent").GetDecimal() > 0);
+        Assert.True(await CountQueries("/slow/customers/3/summary") > 21);
+        Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync("/slow/customers/999/summary")).StatusCode);
+    }
+
     private async Task<int> CountQueries(string url)
     {
         using var response = await _client.GetAsync(url);

@@ -48,3 +48,5 @@ public record OrderDto(int Id, DateTime CreatedAt, string Status, IReadOnlyList<
 }
 
 public record LineDto(int Id, string Product, int Quantity, decimal UnitPrice);
+
+public record SummaryDto(int CustomerId, string Name, int Orders, int Items, decimal Spent, DateTime? LastOrderAt);

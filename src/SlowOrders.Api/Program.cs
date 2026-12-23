@@ -17,6 +17,13 @@ app.MapGet("/slow/customers/{id:int}/orders", (int id, OrderQueries q, QueryCoun
 app.MapGet("/fast/customers/{id:int}/orders", (int id, OrderQueries q, QueryCounter c, HttpResponse r, CancellationToken ct, int take = 20) =>
     Answer(q.FastAsync, id, take, c, r, ct));
 
+app.MapGet("/slow/customers/{id:int}/summary", async (int id, OrderQueries q, QueryCounter c, HttpResponse r, CancellationToken ct) =>
+{
+    var summary = await q.SlowSummaryAsync(id, ct);
+    r.Headers["X-Sql-Queries"] = c.Count.ToString();
+    return summary is null ? Results.NotFound() : Results.Ok(summary);
+});
+
 app.Run();
 
 static async Task<IResult> Answer(

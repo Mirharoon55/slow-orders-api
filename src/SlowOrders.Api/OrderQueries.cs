@@ -52,4 +52,23 @@ public class OrderQueries(ShopDb db)
                     .ToList()))
             .AsNoTracking()
             .ToListAsync(ct);
+
+    /// <summary>STUDENT TASK (lecture 9). Same disease as SlowAsync: one query per order. Fix it with one query.</summary>
+    public async Task<SummaryDto?> SlowSummaryAsync(int customerId, CancellationToken ct)
+    {
+        var customer = await db.Customers.FindAsync([customerId], ct);
+        if (customer is null) return null;
+
+        var orders = await db.Orders.Where(o => o.CustomerId == customerId).ToListAsync(ct);
+        int items = 0;
+        decimal spent = 0;
+        foreach (var order in orders)
+        {
+            var lines = await db.OrderLines.Where(l => l.OrderId == order.Id).ToListAsync(ct);
+            items += lines.Sum(l => l.Quantity);
+            spent += lines.Sum(l => l.Quantity * l.UnitPrice);
+        }
+        DateTime? last = orders.Count == 0 ? null : orders.Max(o => o.CreatedAt);
+        return new SummaryDto(customer.Id, customer.Name, orders.Count, items, spent, last);
+    }
 }
