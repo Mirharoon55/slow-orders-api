@@ -53,7 +53,7 @@ public class OrderQueries(ShopDb db)
             .AsNoTracking()
             .ToListAsync(ct);
 
-    /// <summary>STUDENT TASK (lecture 9). Same disease as SlowAsync: one query per order. Fix it with one query.</summary>
+    /// <summary>STUDENT TASK (lecture 12). Same disease as SlowAsync: one query per order. Fix it with one query.</summary>
     public async Task<SummaryDto?> SlowSummaryAsync(int customerId, CancellationToken ct)
     {
         var customer = await db.Customers.FindAsync([customerId], ct);
