@@ -58,3 +58,7 @@ curl -i http://localhost:5000/fast/customers/42/orders
 ## How it was measured
 
 .NET 10, EF Core 10, SQL Server 2019 LocalDB, Intel i7-10850H, 32 GB RAM. Requests ran one at a time, in process, after 5 warm-up requests with the same customers for each row. I ran the whole benchmark twice; the medians differed by less than 3%. The raw output is in [`docs/bench_raw.txt`](docs/bench_raw.txt). Your numbers will differ, but the number of queries and pages should not.
+
+## Claude Code setup
+
+This repo also has a small Claude Code setup: project notes, permissions, a hook that runs the tests before Claude can finish, one skill and one read-only review agent. What each part does: [docs/claude-code-setup.md](docs/claude-code-setup.md).
