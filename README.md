@@ -62,3 +62,5 @@ curl -i http://localhost:5000/fast/customers/42/orders
 ## Claude Code setup
 
 This repo also has a small Claude Code setup: project notes, permissions, a hook that runs the tests before Claude can finish, one skill and one read-only review agent. What each part does: [docs/claude-code-setup.md](docs/claude-code-setup.md).
+
+My video course on these parts, with this project as the example: [Claude Code in Practice](https://aiconcepts2.gumroad.com/l/claude-code-in-practice).
