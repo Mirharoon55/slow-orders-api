@@ -13,3 +13,13 @@ A small setup, written for this code. Each part has one job.
 A rule in `CLAUDE.md` is advice: the model can miss it. A permission or a hook is run by Claude Code itself. So the important rules are in the second group.
 
 Needs bash (Git Bash on Windows) and SQL Server LocalDB for the tests.
+
+First use: start `claude` once in this folder and accept the trust question. Until then Claude Code ignores the `allow` list and asks before it builds or tests.
+
+## Checked in real sessions
+
+Claude Code 2.1.358 on Windows, 25 December 2026, in a fresh clone:
+
+- Claude was asked to edit `001_schema.sql` with the edit tool: refused by the permission rule, file unchanged.
+- The skill `fix-n-plus-one` and the agent `query-reviewer` were listed at the start of the session.
+- Claude was asked to add a fault (`.Skip(1)` in `FastAsync`) and finish. The hook ran the tests, 3 of 10 failed, and Claude was sent back with the test output. It then removed the fault.
